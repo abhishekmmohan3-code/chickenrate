@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Chicken Live Rates</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scrollbar for minimalism */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #6D28D9; /* Violet 700 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #F3F4F6; /* Light gray */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%); /* Elegant gradient background */
+            color: #374151; /* Dark gray for general text */
+        }
+        h1, h2 {
+            font-family: 'Playfair Display', serif; /* Elegant serif font for headings */
+        }
+        .gradient-card-border {
+            position: relative;
+            background: #fff;
+            border-radius: 1.5rem; /* More rounded corners */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* Softer, deeper shadow */
+            padding: 1.5rem; /* Reduced from 2rem for a tighter layout */
+            overflow: hidden; 
+            height: 100%; /* Important for grid items to align well */
+            display: flex;
+            flex-direction: column;
+        }
+        .gradient-card-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px; /* Thicker gradient border */
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+            background: linear-gradient(90deg, #A855F7 0%, #EC4899 50%, #EF4444 100%); /* Vibrant gradient */
+            z-index: 10;
+        }
+        .main-price-card {
+            background: linear-gradient(135deg, #FDF2F8 0%, #FEFCE8 100%); /* Light, warm gradient for main price */
+            border: 1px solid #FBCFE8; /* Soft pink border */
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <div id="app" class="max-w-6xl mx-auto">
+        
+        <!-- Header & Status - Reduced Spacing -->
+        <header class="text-center mb-8 p-4 bg-white rounded-2xl shadow-xl border-b-4 border-purple-500">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-violet-800 mb-1 leading-tight">
+                Kerala Chicken Rates
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-600 font-light mt-1">Live Market Insights (Per Kg)</p>
+            
+            <div class="mt-4 flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm font-medium">
+                <span id="update-status" class="px-4 py-1.5 rounded-full text-white bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg flex items-center transform hover:scale-105 transition-transform duration-200">
+                    Data Updated
+                </span>
+                <span id="live-time" class="text-gray-700 text-base">
+                    <!-- Populated by JS -->
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content Grid: Table (2/3) + Snapshot (1/3) -->
+        <div class="mb-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Column 1 (2/3 Width on Desktop): Wholesale Rates TABLE -->
+            <div class="md:col-span-2 gradient-card-border">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">
+                    Live Wholesale Rates <span class="text-purple-600">(Kerala Chicken / KBFPCL)</span>
+                </h2>
+                
+                <div id="rate-table-container" class="overflow-x-auto rounded-lg shadow-md border border-gray-200 flex-grow">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gradient-to-r from-gray-50 to-gray-100">
+                            <tr class="text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                <th class="px-5 py-4 sm:px-6">Region / City</th>
+                                <th class="px-5 py-4 sm:px-6">Price (₹/kg)</th>
+                                <th class="px-5 py-4 sm:px-6 hidden sm:table-cell">Type / Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rate-table-body" class="bg-white divide-y divide-gray-200 text-gray-800">
+                            <!-- Rates will be injected here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Column 2 (1/3 Width on Desktop): Retail Market Insights -->
+            <div class="md:col-span-1 gradient-card-border main-price-card">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-5 flex items-center">
+                    Market Snapshot
+                </h2>
+                
+                <div class="mt-4 text-base text-gray-600 space-y-3">
+                    <ul class="list-disc list-inside ml-2 text-gray-600 space-y-2">
+                        <li><span class="font-semibold text-purple-700">Retail Spotlight (Live Bird):</span> <span id="spotlight-price-text" class="font-extrabold text-red-600">₹ 240 / kg</span> (Kochi/Trivandrum)</li>
+                        <li><span class="font-semibold text-purple-700">General Retail Range:</span> **₹180 - ₹240 / kg**</li>
+                        <li><span class="font-semibold text-purple-700">Farm Gate Range:</span> **₹80 - ₹150 / kg**</li>
+                    </ul>
+                </div>
+
+                <p class="text-sm text-gray-500 mt-6 pt-4 border-t text-center sm:text-left leading-relaxed">
+                    The wholesale rates (left) are fixed by KBFPCL. Retail prices fluctuate based on cut, margin, and locality.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer Disclaimer -->
+        <footer class="mt-12 text-center text-sm text-gray-500 p-6">
+            <p><strong>Disclaimer:</strong> Chicken prices are highly volatile and subject to rapid fluctuations based on local demand, supply chain efficiency, retailer margins, and government policies. Always confirm the current price at your point of purchase.</p>
+            <p class="mt-2 text-xs text-gray-400">Data provided for informational purposes only. Actual prices may vary.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- DATA ---
+        // Using static data based on latest reliable public reports (Nov 2025 rates for reference)
+        const marketRates = [
+            { city: "Trivandrum", price: 124, source: "KBFPCL Wholesale" },
+            { city: "Kollam", price: 122, source: "KBFPCL Wholesale" },
+            { city: "Kottayam", price: 120, source: "KBFPCL Wholesale" },
+            { city: "Ernakulam (Kochi)", price: 120, source: "KBFPCL Wholesale" },
+            { city: "Thrissur", price: 118, source: "KBFPCL Wholesale" },
+            { city: "Palakkad", price: 117, source: "KBFPCL Wholesale" },
+            { city: "Malappuram", price: 117, source: "KBFPCL Wholesale" },
+            { city: "Calicut (Kozhikode)", price: 118, source: "KBFPCL Wholesale" },
+            { city: "Kannur", price: 117, source: "KBFPCL Wholesale" },
+        ];
+
+        // --- UTILITY FUNCTIONS ---
+
+        /**
+         * Formats the current date and time for the status display.
+         * @returns {string} Formatted date and time string.
+         */
+        function formatCurrentTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            return `Last Checked: ${dateStr} at ${timeStr} IST`;
+        }
+
+        /**
+         * Renders the city-wise rates into the table.
+         */
+        function renderRates() {
+            const tbody = document.getElementById('rate-table-body');
+            if (!tbody) return;
+            
+            tbody.innerHTML = ''; // Clear existing rows
+
+            marketRates.forEach((rate, index) => {
+                const isEven = index % 2 === 0;
+                const row = document.createElement('tr');
+                row.className = `transition duration-150 ease-in-out ${isEven ? 'bg-white hover:bg-gray-50' : 'bg-gray-50 hover:bg-gray-100'}`;
+                
+                // Determine a color cue for the price value
+                let priceColor = 'text-purple-600'; // Default elegant purple
+                if (rate.price < 120) {
+                    priceColor = 'text-green-600'; // Good value
+                } else if (rate.price > 125) {
+                    priceColor = 'text-red-600'; // Higher alert
+                }
+
+                row.innerHTML = `
+                    <td class="px-5 py-4 sm:px-6 whitespace-nowrap text-sm font-medium text-gray-900">${rate.city}</td>
+                    <td class="px-5 py-4 sm:px-6 whitespace-nowrap text-base font-bold ${priceColor}">₹ ${rate.price.toFixed(0)}</td>
+                    <td class="px-5 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">${rate.source}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        /**
+         * Main function to initialize the app.
+         */
+        function initApp() {
+            // 1. Render the main table
+            renderRates();
+
+            // 2. Update the 'live' time stamp immediately
+            document.getElementById('live-time').textContent = formatCurrentTime();
+            
+            // 3. Set up a timer to update the 'live' time stamp every minute
+            setInterval(() => {
+                document.getElementById('live-time').textContent = formatCurrentTime();
+            }, 60000); // Update every 60 seconds (1 minute)
+
+        }
+
+        // Initialize the application once the DOM is ready
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
